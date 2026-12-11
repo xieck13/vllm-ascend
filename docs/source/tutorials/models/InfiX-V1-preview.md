@@ -2,13 +2,28 @@
 
 本示例使用 `quay.io/ascend/vllm-ascend:v0.34.0rc1-a5`。需要路由专家为 MXFP4、分组大小为 32 的本地 InfiX-V1-preview 检查点。激活为 BF16。启用 DFlash2 时，草稿模型和配置放在主模型的 `dflash/` 子目录。单机 TP4 使用 0–3 号 NPU，上下文上限为 262,144 个 token，包含输入和输出。
 
+## 固定版本
+
+推理与 MemCache MetaService 共用 `examples/infix_950dt/image.lock`。该文件固定了 950DT 上实际使用的 linux/arm64 镜像引用：
+
+```text
+quay.io/ascend/vllm-ascend@sha256:187461118469daefffdd569c251b55d4730594ecf71ffc809e65ff99c373aa68
+```
+
+| 仓库 | 镜像内包版本 | 镜像内 Git 提交 | InfiX 适配代码提交 |
+| --- | --- | --- | --- |
+| vLLM | `0.34.0+empty` | `62d4bc3c7e33b1b6c906e233e6af2d3506c482ca` | `c27a0cef60ecbae9b00ab2b95652162ce528eab6` |
+| vLLM-Ascend | `0.34.0rc1` | `f76408ca5744871adfe43a15a31a458d973b45fd` | `67c983cfc4b7cf767897499e96d2f062423c0721` |
+
+两个 fork 的 `infix-v1-950dt-v0.34.0rc1-a5-base` 标签分别指向镜像内的源码提交。下面的 `infix-v1-950dt-v0.34.0rc1-a5.1` 标签包含适配代码和固定镜像的部署说明。
+
 ## 启动
 
-在 950DT 主机上将两个仓库克隆到同一父目录。启动脚本将两个分支的 Python 实现只读挂载到镜像，并使用镜像内编译好的扩展。
+在 950DT 主机上将两个仓库克隆到同一父目录。启动脚本将两个发布标签中的 Python 实现只读挂载到镜像，并使用镜像内编译好的扩展。
 
 ```bash
-git clone --branch infix-v1-950dt https://github.com/xieck13/vllm.git
-git clone --branch infix-v1-950dt https://github.com/xieck13/vllm-ascend.git
+git clone --branch infix-v1-950dt-v0.34.0rc1-a5.1 --depth 1 https://github.com/xieck13/vllm.git
+git clone --branch infix-v1-950dt-v0.34.0rc1-a5.1 --depth 1 https://github.com/xieck13/vllm-ascend.git
 cd vllm-ascend/examples/infix_950dt
 bash memcache/start-meta.sh
 read -rsp 'API key: ' VLLM_API_KEY && echo

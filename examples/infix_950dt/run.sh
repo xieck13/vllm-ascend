@@ -2,7 +2,7 @@
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 model=${MODEL_PATH:-/data/models/InfiX-V1-preview}
-image=quay.io/ascend/vllm-ascend:v0.34.0rc1-a5
+image=$(<"$src/image.lock")
 tp=${TP_SIZE:-4}
 case "$tp" in
     4|8) ;;
