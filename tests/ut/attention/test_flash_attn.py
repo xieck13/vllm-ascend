@@ -290,9 +290,11 @@ def test_flash_attn_requires_live_dflash_loader_tag(monkeypatch, select_flash_at
     assert not platform._validate_flash_attn_backend((False, False, False), selector)
 
 
+@pytest.mark.parametrize("target_type", ["glm_moe_dsa", "infix_v1"])
 @pytest.mark.parametrize("enforce_eager", [False, True])
-def test_dflash_selection_is_independent_of_eager(select_flash_attn, dflash2_config, enforce_eager):
+def test_dflash_selection_is_independent_of_eager(select_flash_attn, dflash2_config, enforce_eager, target_type):
     select, _ = select_flash_attn
+    dflash2_config.speculative_config.target_model_config.hf_text_config.model_type = target_type
     dflash2_config.speculative_config.enforce_eager = enforce_eager
     selector = AttentionSelectorConfig(head_size=128, block_size=128, dtype=torch.bfloat16, kv_cache_dtype="auto")
     assert select(dflash2_config, selector)

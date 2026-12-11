@@ -2062,7 +2062,7 @@ def _is_supported_flash_attn_draft(spec: SpeculativeConfig, model_tag: str | Non
         return (
             model_tag == "dflash_head"
             and target_text_config is not None
-            and target_text_config.model_type in ("glm_moe_dsa", "glm5_next_text")
+            and target_text_config.model_type in ("glm_moe_dsa", "glm5_next_text", "infix_v1")
             and "DFlash2DraftModel" in (spec.draft_model_config.architectures or ())
         )
     if spec.method == "dspark":

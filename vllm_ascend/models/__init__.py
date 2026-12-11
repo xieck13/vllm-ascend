@@ -3,6 +3,9 @@ from vllm import ModelRegistry
 
 def register_model():
     ModelRegistry.register_model(
+        "InfixV1ForCausalLM", "vllm_ascend.models.infix_v1.model:InfixV1ForCausalLM"
+    )
+    ModelRegistry.register_model(
         "Lfm2VlForConditionalGeneration",
         "vllm_ascend.models.lfm2_vl:AscendLfm2VLForConditionalGeneration",
     )
